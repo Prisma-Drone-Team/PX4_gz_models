@@ -1,0 +1,75 @@
+<?xml version="1.0" ?>
+<sdf version="1.5">
+  <model name="building_3">
+    <static>true</static>
+    <link name="link">
+      <pose>0 0 0 0 0 0</pose>
+      <collision name="collision">
+        <geometry>
+            <mesh>
+              <uri>
+                model://leo_race_field/building_3/mesh/ostacolo_03.stl
+              </uri>
+              <scale>
+                0.001 0.001 0.001
+              </scale>
+            </mesh>
+        </geometry>
+      </collision>
+      <visual name="visual1">
+        <pose>0.6 0.3 0.6 0 0 0</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <box>
+            <size>1.2 0.6 1.2</size>
+          </box>
+        </geometry>
+        <material>
+          <diffuse>1 1 1 1</diffuse>
+          <specular>0.4 0.4 0.4 1</specular>
+          <pbr>
+            <metal>
+              <albedo_map>model://leo_race_field/building_3/texture/edificio_1.png</albedo_map>
+            </metal>
+          </pbr>
+        </material> 
+      </visual>
+      <visual name="visual2">
+        <pose>0.6 1.9 0.6 0 0 0</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <box>
+            <size>1.2 0.6 1.2</size>
+          </box>
+        </geometry>
+        <material>
+          <diffuse>1 1 1 1</diffuse>
+          <specular>0.4 0.4 0.4 1</specular>
+          <pbr>
+            <metal>
+              <albedo_map>model://leo_race_field/building_3/texture/edificio_1.png</albedo_map>
+            </metal>
+          </pbr>
+        </material> 
+      </visual>
+      <visual name="visual3">
+        <pose>0.3 1.1 0.6 0 0 0</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <box>
+            <size>0.6 1.0 1.2</size>
+          </box>
+        </geometry>
+        <material>
+          <diffuse>1 1 1 1</diffuse>
+          <specular>0.4 0.4 0.4 1</specular>
+          <pbr>
+            <metal>
+              <albedo_map>model://leo_race_field/building_3/texture/edificio_1.png</albedo_map>
+            </metal>
+          </pbr>
+        </material> 
+      </visual>
+    </link>
+  </model>
+</sdf>

@@ -1,0 +1,39 @@
+<?xml version="1.0" ?>
+<sdf version="1.5">
+  <model name="obstacle_09">
+    <static>true</static>
+    <link name="link">
+      <pose>0 0 0 0 0 0</pose>
+      <collision name="collision">
+        <geometry>
+            <mesh>
+              <uri>
+                model://leo_race_field/obstacle_09/mesh/ostacolo_09.stl
+              </uri>
+              <scale>
+                0.001 0.001 0.001
+              </scale>
+            </mesh>
+        </geometry>
+      </collision>
+      <visual name="visual">
+        <pose>1.3 0.75 1.0 0 0 0</pose>
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+            <box>
+            <size>2.6 1.5 2.0</size>
+          </box>
+        </geometry>
+        <material>
+          <diffuse>1 1 1 1</diffuse>
+          <specular>0.4 0.4 0.4 1</specular>
+          <pbr>
+            <metal>
+              <albedo_map>model://leo_race_field/obstacle_09/texture/edificio_9.png</albedo_map>
+            </metal>
+          </pbr>
+        </material> 
+      </visual>
+    </link>
+  </model>
+</sdf>
