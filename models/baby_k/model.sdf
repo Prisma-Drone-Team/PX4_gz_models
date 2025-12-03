@@ -999,9 +999,9 @@
       <robot_base_frame>base_link</robot_base_frame>
       <noise type="gaussian">
         <mean>1.0</mean>
-        <stddev>0.4</stddev>  <!-- 0.05 Rumore significativo sulla posizione -->
-        <bias_mean>1.9</bias_mean>  <!-- 0.01 Bias fisso per simulare deriva -->
-        <dynamic_noise>true</dynamic_noise>  <!-- Rumore variabile nel tempo -->
+        <stddev>0.4</stddev>
+        <bias_mean>1.9</bias_mean>
+        <dynamic_noise>true</dynamic_noise>
       </noise>
     </plugin>
     <!-- <plugin
