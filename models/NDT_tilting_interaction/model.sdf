@@ -54,6 +54,7 @@
         <name>Gazebo/Grey</name>
         </script>
       </material>
+      <cast_shadows>false</cast_shadows>
       </visual>
       <gravity>1</gravity>
       <velocity_decay>
@@ -83,7 +84,7 @@
         <izz>0.000001461</izz>
       </inertia>
       </inertial>
-      <collision name="end_eff_sens_collision">
+      <!-- <collision name="end_eff_sens_collision">
       <geometry>
         <cylinder>
         <radius>0.1</radius>
@@ -103,20 +104,52 @@
         </ode>
         </friction>
       </surface>
+      </collision> -->
+      <collision name="end_eff_sens_collision">
+        <geometry>
+          <box>
+            <size>0.4 0.4 0.01</size>
+          </box>
+        </geometry>
+        <surface>
+          <friction>
+            <ode>
+              <mu>0.6</mu>
+              <mu2>0.6</mu2>
+              <slip1>0.0</slip1>
+              <slip2>0.0</slip2>
+            </ode>
+          </friction>
+
+          <contact>
+            <ode>
+              <kp>1000000</kp>
+              <kd>10000</kd>
+              <max_vel>0.02</max_vel>
+              <min_depth>0.0005</min_depth>
+              <soft_cfm>0</soft_cfm>
+              <soft_erp>0</soft_erp>
+            </ode>
+          </contact>
+          <bounce>
+            <restitution_coefficient>0</restitution_coefficient>
+            <threshold>1000</threshold>
+          </bounce>
+        </surface>
       </collision>
       <visual name="end_eff_sens_visual">
       <geometry>
-        <cylinder>
-        <radius>0.1</radius>
-        <length>0.01</length>
-        </cylinder>
-      </geometry>
+          <box>
+            <size>0.4 0.4 0.01</size>
+          </box>
+        </geometry>
       <material>
         <script>
         <uri>file://media/materials/scripts/gazebo.material</uri>
         <name>Gazebo/Blue</name>
         </script>
       </material>
+      <cast_shadows>false</cast_shadows>
       </visual>
       <gravity>1</gravity>
       <velocity_decay>
@@ -127,7 +160,7 @@
       <sensor name="contact_tl" type="contact">
         <always_on>1</always_on>
         <visualize>1</visualize>
-        <update_rate>1000</update_rate>
+        <update_rate>100</update_rate>
         <contact>
           <collision>end_eff_sens_collision</collision>
         </contact>
@@ -138,6 +171,28 @@
       <parent>end_eff</parent>
       <child>end_eff_sens</child>
       <pose>0 0 0 0 0 0</pose>
+      <sensor type="force_torque" name="force_torque">
+        <update_rate>100</update_rate>
+        <always_on>true</always_on>
+        <visualize>true</visualize>
+        <topic>/world/interaction/model/NDT_tilting_interaction_0/joint/end_eff_sens_joint/force_torque</topic>
+        <plugin
+          filename="gz-sim-forcetorque-system"
+          name="gz::sim::systems::ForceTorque">
+          <force_x_noise_mean>0</force_x_noise_mean>
+          <force_x_noise_stddev>0.005</force_x_noise_stddev>
+          <force_y_noise_mean>0</force_y_noise_mean>
+          <force_y_noise_stddev>0.005</force_y_noise_stddev>
+          <force_z_noise_mean>0</force_z_noise_mean>
+          <force_z_noise_stddev>0.005</force_z_noise_stddev>
+          <torque_x_noise_mean>0</torque_x_noise_mean>
+          <torque_x_noise_stddev>0.0005</torque_x_noise_stddev>
+          <torque_y_noise_mean>0</torque_y_noise_mean>
+          <torque_y_noise_stddev>0.0005</torque_y_noise_stddev>
+          <torque_z_noise_mean>0</torque_z_noise_mean>
+          <torque_z_noise_stddev>0.0005</torque_z_noise_stddev>
+        </plugin>
+      </sensor>
     </joint>
   </model>
 </sdf>
